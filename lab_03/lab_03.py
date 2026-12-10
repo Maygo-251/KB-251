@@ -1,9 +1,10 @@
 from sys import argv
-
+from pathlib import Path
 from file_manager import FileManager
 from student import Student
 from student_list import StudentList
 
+DEFAULT_CSV = Path(__file__).parent / "lab2.csv"
 
 def add_student_ui(student_list: StudentList) -> None:
     name = input("Please enter student name: ").strip()
@@ -44,11 +45,10 @@ def delete_student_ui(student_list: StudentList) -> None:
 
 
 def main() -> None:
-    if len(argv) < 2:
-        print("Usage: python lab_03.py <input_csv_file>")
-        return
+  
+    csv_file_path = argv[1] if len(argv) > 1 else DEFAULT_CSV
 
-    file_manager = FileManager(argv[1])
+    file_manager = FileManager(csv_file_path)
     try:
         student_list = file_manager.load_students()
         print(f"Loaded {len(student_list)} records from {file_manager.file_path}")

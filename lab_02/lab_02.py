@@ -4,6 +4,7 @@ from sys import argv
 
 FIELDNAMES = ["name", "phone", "email", "group"]
 
+DEFAULT_CSV = Path(__file__).parent / "lab2.csv"
 
 def find_insert_position(name: str, items: list[dict]) -> int:
     """Find index to keep the list sorted by student name."""
@@ -174,11 +175,9 @@ def delete_element_ui(items: list[dict]) -> None:
 
 
 def main() -> None:
-    if len(argv) < 2:
-        print("Usage: python lab2.py <input_csv_file>")
-        return
+    # Якщо аргумент не передано (запуск кнопкою) — беремо lab2.csv поруч зі скриптом
+    csv_file_path = argv[1] if len(argv) > 1 else str(DEFAULT_CSV)
 
-    csv_file_path = argv[1]
     try:
         students = load_students_from_csv(csv_file_path)
         print(f"Loaded {len(students)} records from {csv_file_path}")
